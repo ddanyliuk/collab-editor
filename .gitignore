@@ -1,0 +1,14 @@
+node_modules/
+dist/
+backend/uploads/*
+!backend/uploads/.gitkeep
+.env
+.env.local
+.env.*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# IDE / local tool state
+.idea/
+.claude/settings.local.json
