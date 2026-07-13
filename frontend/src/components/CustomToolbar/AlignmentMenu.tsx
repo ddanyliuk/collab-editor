@@ -4,7 +4,7 @@ import FormatAlignCenterIcon from '@mui/icons-material/FormatAlignCenter';
 import FormatAlignRightIcon from '@mui/icons-material/FormatAlignRight';
 import FormatAlignJustifyIcon from '@mui/icons-material/FormatAlignJustify';
 import { useSuperDocCommand, useSuperDocUI } from 'superdoc/ui/react';
-import { ToolbarIconButton, ToolbarMenu, ToolbarMenuItem } from '../ToolbarSharableComponents';
+import {TOOLBAR_COLORS, ToolbarIconButton, ToolbarMenu, ToolbarMenuItem} from '../ToolbarSharableComponents';
 
 type TextAlign = 'left' | 'center' | 'right' | 'justify';
 
@@ -50,6 +50,12 @@ export function AlignmentMenu() {
         {ALIGN_OPTIONS.map((o) => (
           <ToolbarMenuItem
             key={o.value}
+            customStyle={{
+              '&': {
+                padding: '2px',
+                '&:hover': { backgroundColor: 'transparent', color: TOOLBAR_COLORS.emphasis },
+              },
+            }}
             testId={`text-align-option-${o.value}`}
             menuItem={
               <ToolbarIconButton attributeName={`align-${o.value}`} ariaLabel={o.label} isActive={o.value === currentValue}>
